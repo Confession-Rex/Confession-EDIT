@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confession Post Maker</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#18202b;background:#f2f5fa}*{box-sizing:border-box}body{margin:0}.app{max-width:1100px;margin:auto;padding:24px}.top h1{margin:0 0 6px;font-size:clamp(25px,4vw,36px)}.top p{margin:0;color:#64748b}.layout{display:grid;grid-template-columns:minmax(280px,390px) 1fr;gap:24px;margin-top:22px;align-items:start}.panel,.preview-wrap{background:white;border:1px solid #e3e8f0;border-radius:18px;padding:20px;box-shadow:0 8px 28px #1725540b}.panel h2{font-size:18px;margin:0 0 16px}.field{margin:0 0 14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#334155}.field input,.field textarea,.field select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;background:#fff;color:#172033}.field textarea{min-height:145px;resize:vertical;line-height:1.5}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.colors{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:32px;height:32px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #cbd5e1;cursor:pointer}.swatch.active{box-shadow:0 0 0 3px #1d4ed8}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:750;cursor:pointer}.primary{background:#2563eb;color:white}.secondary{background:#eaf0f8;color:#1e293b}.preview-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}.preview-label{align-self:flex-start;font-weight:750;font-size:14px}.canvas-box{width:100%;max-width:560px;background:#1e1e1e;padding:16px;border-radius:12px;display:flex;justify-content:center}.canvas-box canvas{width:100%;height:auto;display:block}.hint{font-size:12px;color:#64748b;text-align:center}.footer{margin-top:20px;color:#64748b;font-size:12px;text-align:center}
+@media(max-width:800px){.app{padding:16px}.layout{grid-template-columns:1fr}.preview-wrap{order:2}.canvas-box{max-width:440px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><h1>Confession Post Maker</h1><p>Write your message, customize the look, and export a ready-to-post image.</p></header>
+ <main class="layout">
+  <section class="panel">
+   <h2>Customize your post</h2>
+   <div class="field"><label for="eyebrow">Small heading</label><input id="eyebrow" value="send me anonymous"></div>
+   <div class="field"><label for="headline">Main heading</label><input id="headline" value="Confessions" maxlength="28"></div>
+   <div class="field"><label for="message">Your confession / message</label><textarea id="message">I mean on the day 2 of taarangan fashion show. My eyes fell on that tall guy 😭❤️ who was from cc Athena, he was the first one to walk. I wish I’ll see him after vacations 😭.</textarea></div>
+   <div class="two">
+    <div class="field"><label for="size">Post size</label><select id="size"><option value="1080,1350">Portrait · 4:5</option><option value="1080,1080">Square · 1:1</option><option value="1080,1920">Story · 9:16</option></select></div>
+    <div class="field"><label for="fontSize">Message size</label><select id="fontSize"><option value="54">Large</option><option value="48" selected>Medium</option><option value="42">Compact</option></select></div>
+   </div>
+   <div class="field"><label>Header gradient</label><div class="colors" id="colors">
+    <button class="swatch active" data-a="#603cff" data-b="#25a9e8" style="background:linear-gradient(120deg,#603cff,#25a9e8)" aria-label="Blue purple"></button>
+    <button class="swatch" data-a="#ec4899" data-b="#f97316" style="background:linear-gradient(120deg,#ec4899,#f97316)" aria-label="Pink orange"></button>
+    <button class="swatch" data-a="#0f766e" data-b="#22c55e" style="background:linear-gradient(120deg,#0f766e,#22c55e)" aria-label="Teal green"></button>
+    <button class="swatch" data-a="#334155" data-b="#64748b" style="background:linear-gradient(120deg,#334155,#64748b)" aria-label="Slate"></button>
+   </div></div>
+   <div class="actions"><button class="btn primary" id="download">Download PNG</button><button class="btn secondary" id="reset">Reset example</button></div>
+  </section>
+  <section class="preview-wrap"><div class="preview-label">Live preview</div><div class="canvas-box"><canvas id="post" width="1080" height="1350"></canvas></div><div class="hint">Your image is rendered at full resolution. Download it and upload to Instagram or WhatsApp.</div></section>
+ </main>
+ <div class="footer">Made for creating clean, anonymous confession-style posts.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id), canvas=$('post'),ctx=canvas.getContext('2d');let c1='#603cff',c2='#25a9e8';
+const fields=['eyebrow','headline','message','size','fontSize'];
+function roundedRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function wrapText(text,maxWidth,font){ctx.font=font;const words=text.split(/\s+/);let lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
+function draw(){const [W,H]=$('size').value.split(',').map(Number);canvas.width=W;canvas.height=H;ctx.clearRect(0,0,W,H);ctx.fillStyle='#1e1e1e';ctx.fillRect(0,0,W,H);
+ const margin=126,cardX=margin,cardY=38,cardW=W-margin*2,cardH=H-76,rad=78,headH=Math.round(cardH*.34);
+ ctx.save();roundedRect(cardX,cardY,cardW,cardH,rad);ctx.clip();ctx.fillStyle='#f0f8ff';ctx.fillRect(cardX,cardY,cardW,cardH);
+ const grad=ctx.createLinearGradient(cardX,cardY,cardX+cardW,cardY+headH);grad.addColorStop(0,c1);grad.addColorStop(1,c2);ctx.fillStyle=grad;ctx.fillRect(cardX,cardY,cardW,headH);
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.font=`700 ${Math.round(W*.052)}px Arial`;ctx.fillText($('eyebrow').value||' ',W/2,cardY+headH*.31);
+ const title=$('headline').value||' ';ctx.font=`900 ${Math.round(W*.083)}px Arial`;ctx.lineWidth=13;ctx.strokeStyle='#092b62';ctx.strokeText(title,W/2,cardY+headH*.68);ctx.fillStyle='#fff';ctx.fillText(title,W/2,cardY+headH*.68);
+ const body=$('message').value.trim();const base=Number($('fontSize').value)*(W/1080);let font=`700 ${base}px Arial`;let maxW=cardW-112;let lines=wrapText(body,maxW,font);let lineH=base*1.42;const avail=cardH-headH-110;while(lines.length*lineH>avail&&base>25){font=`700 ${--window._fontSize||base-1}px Arial`;const fs=parseFloat(font.match(/([\d.]+)px/)[1]);lineH=fs*1.42;lines=wrapText(body,maxW,font);if(fs<25)break;window._fontSize=fs}delete window._fontSize;
+ ctx.font=font;ctx.fillStyle='#080b10';ctx.textAlign='center';ctx.textBaseline='middle';let y=cardY+headH+58+(avail-lines.length*lineH)/2+lineH/2;for(const line of lines){ctx.fillText(line,W/2,y,maxW);y+=lineH}
+ ctx.restore();}
+fields.forEach(id=>$(id).addEventListener('input',draw));$('size').addEventListener('change',draw);$('fontSize').addEventListener('change',draw);
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));b.classList.add('active');c1=b.dataset.a;c2=b.dataset.b;draw()}));
+$('download').addEventListener('click',()=>{const a=document.createElement('a');a.download='confession-post.png';a.href=canvas.toDataURL('image/png');a.click()});
+$('reset').addEventListener('click',()=>{ $('eyebrow').value='send me anonymous';$('headline').value='Confessions';$('message').value='I mean on the day 2 of taarangan fashion show. My eyes fell on that tall guy 😭❤️ who was from cc Athena, he was the first one to walk. I wish I’ll see him after vacations 😭.';$('size').value='1080,1350';$('fontSize').value='48';c1='#603cff';c2='#25a9e8';document.querySelectorAll('.swatch').forEach((x,i)=>x.classList.toggle('active',i===0));draw()});draw();
+</script>
+</body></html>
